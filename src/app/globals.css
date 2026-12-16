@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+
+  /* Company branding, measured from the logo files (src/assets/images/brand):
+     blue  #084aa4  Kind Trading & Construction logo
+     gold  #e3ad63  Besufikad Solomon GC swoosh
+     coral #df3f2b  Kind Trading FZ-LLC triangle
+     light blue #3b7cea  Kind Trading FZ-LLC / Abujuwan marks
+     The exact logo colours are used for fills, buttons and branded surfaces. The -300 / -700
+     variants are the same hues adjusted only where text needs WCAG AA contrast. */
+  --color-ink: #0a1a33;
+  --color-ink-2: #13284d;
+  --color-ink-3: #1d3765;
+  --color-brand: #084aa4;
+  --color-brand-600: #063b85;
+  --color-brand-300: #5b8ff0; /* text on dark backgrounds */
+  --color-brand-sky: #3b7cea;
+  --color-brand-50: #edf3fb;
+  --color-brand-100: #d5e2f4;
+  --color-gold: #e3ad63;
+  --color-gold-600: #cf9846; /* hover */
+  --color-gold-700: #8c5e17; /* text on light backgrounds */
+  --color-gold-50: #fbf3e7;
+  --color-coral: #df3f2b;
+  --color-coral-300: #ef7461; /* text on dark backgrounds */
+  --color-coral-700: #b5301f; /* text on light backgrounds */
+  --color-coral-50: #fcedea;
+  --color-sand: #f7f5f0;
+  --color-line: #e5e2da;
+  --color-muted: #5a6377;
+
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.375rem;
+
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-sand font-sans text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-balance;
+    letter-spacing: -0.022em;
+  }
+  h1, h2 {
+    line-height: 1.08;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-gold text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase;
+}
+
+/* Scroll-driven reveal: no JavaScript, progressive enhancement only. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal both cubic-bezier(0.2, 0.7, 0.2, 1);
+      animation-timeline: view();
+      animation-range: entry 5% cover 25%;
+    }
+    .reveal-scale {
+      animation: reveal-scale both linear;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+  .fade-up {
+    animation: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .fade-up-2 {
+    animation: reveal 0.9s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .fade-up-3 {
+    animation: reveal 0.9s 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .ken-burns {
+    animation: ken-burns 24s ease-out both;
+  }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-scale {
+  from { opacity: 0.4; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ken-burns {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+
+/* Subtle grid texture used on dark sections. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Native <dialog> lightbox */
+dialog.lightbox::backdrop {
+  background: rgb(10 26 51 / 0.85);
+  backdrop-filter: blur(6px);
+}
